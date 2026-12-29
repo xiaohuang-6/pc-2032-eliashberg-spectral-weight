@@ -1,0 +1,122 @@
+{
+  "file_count": 29,
+  "files": {
+    ".gitignore": {
+      "bytes": 77,
+      "sha256": "ab3dbb65710a341edd0bda49153bed7dcc72e0884944be0971fec972df1b860e"
+    },
+    "LICENSE": {
+      "bytes": 917,
+      "sha256": "a0d5de0ddab09c25d5ca1e7951f5986dc5aefbb34a5741da0bdb3f3241ceabc1"
+    },
+    "README.md": {
+      "bytes": 5528,
+      "sha256": "646caa95c903ee47f794ed25f974da09a75e923d04cdfa8031e81a1ad8c0b5ad"
+    },
+    "data/audit_report.json": {
+      "bytes": 6536,
+      "sha256": "b30c334691b690028607cc27484b6a0375a66a6883a3a7f4567537c68e424862"
+    },
+    "data/crosscheck_cpp.json": {
+      "bytes": 2941,
+      "sha256": "259ac6fa2d727a64a40c3dd5124f2c12a3f5b8f05d63cd4f2a0c6f6e265711f4"
+    },
+    "data/primary_source_facts.json": {
+      "bytes": 579,
+      "sha256": "3118d70f06069aa77b317a3dc7759b3baaa8e4dac78f7523bcc6790e70603e3e"
+    },
+    "data/results_t1.json": {
+      "bytes": 157320,
+      "sha256": "02e5792e8562c9f8b49584fe51c0ae09f68f3dd3d411dbbcdecf0ff498bb4fa8"
+    },
+    "data/results_t2.json": {
+      "bytes": 83173,
+      "sha256": "b62b3b2921016713fd7ca1d31d356abca131574bea9278d94c60db0070da6016"
+    },
+    "data/results_t3.json": {
+      "bytes": 18062,
+      "sha256": "52283274300272eb04a0c7fc36789e68c846f2aced98eb79e1735ce477b080dd"
+    },
+    "data/results_t4.json": {
+      "bytes": 10543,
+      "sha256": "355d92877981ef2060f475603c78ccebc13a0cf22d6becb00eca20e2b675b72c"
+    },
+    "figures/fig1_br_derivatives.png": {
+      "bytes": 131040,
+      "sha256": "b8c3c6a3b4c7dee8de3c9a1a51119c005e64b92b5aa4b9bb82a5403db978fa55"
+    },
+    "figures/fig2_convex_hull_nogo.png": {
+      "bytes": 86204,
+      "sha256": "3966116af44539a1afa5a5955c29b3dd1e2173b83b993a5d319bea84ac88b29b"
+    },
+    "figures/fig3_finite_bw_crossing.png": {
+      "bytes": 132584,
+      "sha256": "c9d5a6aa2311bddda0d6367783091a48b6c813c78a32a29d0f0b77c9474c4cfc"
+    },
+    "figures/fig4_lattice2d_eliashberg.png": {
+      "bytes": 136499,
+      "sha256": "353e60914cff36572db64a1fb3a31d73709acc1f3c68d6471b6ab6e6eacccbeb"
+    },
+    "log.md": {
+      "bytes": 5218,
+      "sha256": "833777b20ab276646136360931d7dff57649c129b682281a7b2ef848eab47f53"
+    },
+    "proof.md": {
+      "bytes": 21880,
+      "sha256": "4ac96336744d34ba349b78dd5a7e2dee9dae96d1b42ecd143fd09f9af99bb952"
+    },
+    "scripts/audit_literature.py": {
+      "bytes": 14075,
+      "sha256": "8127bd76a3056a1a744a6106e3519230cb63bf52a3382bd96c66548ff8c87c24"
+    },
+    "scripts/check_md_hygiene.py": {
+      "bytes": 3388,
+      "sha256": "a19b10c1fb412fc300d5aa60626bcac9d7293066cb9e30955d68718c1de3858f"
+    },
+    "scripts/guard.py": {
+      "bytes": 873,
+      "sha256": "00bf9d985bff9c709af98e24b918f504698e318c84c93939fc93d2fdb6f5999f"
+    },
+    "scripts/make_figures.py": {
+      "bytes": 9278,
+      "sha256": "3ba5323709b058f82e2f61ed20382f362614dd606605d26f26654773506bb84d"
+    },
+    "scripts/manifest_tool.py": {
+      "bytes": 2287,
+      "sha256": "ddf3cd6ab4ff0a1c1409e8d5cc9f75c1c49b5dd8a4d1b1224160b62cc85e8a44"
+    },
+    "scripts/prove_theorem_1.py": {
+      "bytes": 21416,
+      "sha256": "3fefdbb03a7974d6c6f6d4b88ec8316902f8326f880d9f13f6bce7eb7011df9b"
+    },
+    "scripts/prove_theorem_2.py": {
+      "bytes": 15979,
+      "sha256": "d0bad2e40267fcf7c023b7d11652cdce414feed8b5e40bb3a3a86ad880dad6f0"
+    },
+    "scripts/prove_theorem_3.py": {
+      "bytes": 15163,
+      "sha256": "75056f8df02b567d9c1dcb217f856377d689a55891c5c74f047997ba8ffec225"
+    },
+    "scripts/run_theorem_4.py": {
+      "bytes": 12068,
+      "sha256": "1e347fc73d502ffc9d7582f91f882a82722618b21a55cf690440d5a7a3613b79"
+    },
+    "scripts/tamper_tests.py": {
+      "bytes": 8674,
+      "sha256": "3cd7058cfa3918aab8e536f54f552987682a358df82e44de89ced20c2c38f9e1"
+    },
+    "src/eliashberg_2d.cpp": {
+      "bytes": 45851,
+      "sha256": "9d7167f91fd8035d1778a8f9976d5d5a0abe2cacaa2465a79a3cf1e40c0728c3"
+    },
+    "trace/events.jsonl": {
+      "bytes": 2735,
+      "sha256": "6babb5eca101d98640aac8f64cd07e7a6a9657d548c8117640b2f93ad23e5325"
+    },
+    "verify.sh": {
+      "bytes": 1652,
+      "sha256": "e2cec2bf2368f2a2e134d252c1975837ba7ef7e19a88c7d1697c0ac1b34c7d71"
+    }
+  },
+  "problem": "PC-2032"
+}

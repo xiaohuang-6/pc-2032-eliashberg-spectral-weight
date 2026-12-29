@@ -1,0 +1,8 @@
+build/
+slurm_logs/
+__pycache__/
+*.pyc
+*.pyo
+*.o
+slurm_run*.sh
+slurm_gate*.sh

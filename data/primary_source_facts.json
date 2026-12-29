@@ -1,0 +1,24 @@
+{
+  "arXiv_1207_4093_has_normal_state_Tc_remark": true,
+  "arXiv_1802_08007_has_25meV": true,
+  "arXiv_1802_08007_has_cosq_over_w": true,
+  "arXiv_1802_08007_ref5": {
+    "found": true,
+    "page": "445",
+    "volume": "263",
+    "year": "1974"
+  },
+  "arXiv_1806_10633_has_20meV": true,
+  "arXiv_2309_00679_has_self_restraint": true,
+  "crossref_10_1007_bf02351862": {
+    "authors": [
+      "G. Bergmann",
+      "D. Rainer"
+    ],
+    "doi": "10.1007/bf02351862",
+    "journal": "Zeitschrift f\u00fcr Physik",
+    "page": "59-68",
+    "volume": "263",
+    "year": "1973"
+  }
+}

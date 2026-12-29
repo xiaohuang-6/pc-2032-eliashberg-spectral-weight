@@ -1,0 +1,149 @@
+{
+  "checked_by_calculation": [
+    {
+      "computed_metric": "page_match=False, year_match=False",
+      "crossref_record": {
+        "doi": "10.1007/bf02351862",
+        "page": "59-68",
+        "volume": "263",
+        "year": "1973"
+      },
+      "flag_reason": "Printed Ref. [5] cites Z. Phys. 263, 445 (1974), whereas Crossref DOI 10.1007/bf02351862 gives G. Bergmann & D. Rainer, Z. Phys. 263, 59-68 (Aug 1973).",
+      "flagged": true,
+      "id": "AUD-01",
+      "printed_in_pdf": "vol=263, page=445, year=1974",
+      "source": "arXiv:1802.08007v1 Ref. [5] vs Crossref 10.1007/bf02351862"
+    },
+    {
+      "computed_metric": {
+        "T1_gd_m085_w0_over_T": 2.25471731551408,
+        "kB_T70_meV": 6.032133283501625,
+        "kB_Tc_meV": 5.256573289908559,
+        "rel_diff_single_mode_vs_YBCO_T70": 0.4559697854480033,
+        "w0_over_T70": 4.144470757696458,
+        "w0_over_Tc": 4.755950049815607
+      },
+      "flag_reason": "Single-mode FS-projected gamma_d=-0.85 gives a lower crossover (~2.2 T) than YBCO6.6 (~4.15 T at 70 K), because realistic cuprate calculations integrate over smaller-|gamma_d| tails, momentum-dependent Z(k,w), and bilayer dispersion.",
+      "flagged": true,
+      "id": "AUD-02",
+      "printed_in_pdf": "omega_0 ~ 25 meV at Tc=61 K, T=70 K",
+      "source": "arXiv:1802.08007v1 p.2 & p.4 (YBCO6.6 Tc=61 K, T=70 K, crossover ~25 meV)"
+    },
+    {
+      "computed_metric": {
+        "T1_gd_m085_wopt_over_T": 9.240710323097453,
+        "T1_gd_m100_w_eta_opt_over_T": 18.973666403162078,
+        "T1_gd_m100_wopt_over_T": 7.474884522125258,
+        "rel_diff_gd_m085_vs_10T": 0.07592896769025473
+      },
+      "flag_reason": "none",
+      "flagged": false,
+      "id": "AUD-03",
+      "printed_in_pdf": "Optimal spin-fluctuation frequency ~10 Tc (abstract, Crossref-verified metadata)",
+      "source": "Monthoux & Scalapino, Phys. Rev. B 50, 10339 (1994), DOI 10.1103/PhysRevB.50.10339"
+    },
+    {
+      "computed_metric": {
+        "T1_slope_gd_m085_60_to_200T": -0.9361996052941594,
+        "T1_slope_gd_m100_60_to_200T": -0.947630154574339,
+        "T4_2d_dlam_q_0625pi_w2": 0.12582300277,
+        "T4_2d_dlam_q_pi_w2": 0.65712244469,
+        "abs_err_vs_minus_1": 0.06380039470584065,
+        "sign_ordering_matches_minus_cos_q": true
+      },
+      "flag_reason": "Deviation from -1/omega scaling or q-ordering.",
+      "flagged": true,
+      "id": "AUD-04",
+      "printed_in_pdf": "varies as -cos(q)/omega",
+      "source": "arXiv:1802.08007v1 p.4 ('varies as -cos(q)/omega' at high omega)"
+    },
+    {
+      "computed_metric": {
+        "T4_af_lam1": 0.322033380689,
+        "T4_fd_q0625_max": 1.36648678457,
+        "T4_fm_lam1": -0.331296753067,
+        "T4_ic_lam1": 0.268654037171,
+        "all_q0625_negative_up_to_w2": false
+      },
+      "flag_reason": "none",
+      "flagged": false,
+      "id": "AUD-05",
+      "printed_in_pdf": "self-restraint suppression by small-q scattering",
+      "source": "arXiv:2309.00679v1 (Yamase 2023) & arXiv:1802.08007v1 Fig. 3(b) q=0.6pi"
+    },
+    {
+      "computed_metric": {
+        "E_peak_over_kB_Tc_x017": 6.27271249813518,
+        "E_peak_over_kB_Tc_x021": 7.7363454143667205,
+        "inside_pair_promoting_window_above_4T": true
+      },
+      "flag_reason": "none",
+      "flagged": false,
+      "id": "AUD-06",
+      "printed_in_pdf": "peak ~20 meV in LSCO x=0.17 (37K) and x=0.21 (30K)",
+      "source": "arXiv:1806.10633v3 (Li et al. 2018, LSCO x=0.17 Tc=37K, x=0.21 Tc=30K)"
+    },
+    {
+      "computed_metric": {
+        "distinct_model_class": "2D square-lattice linearized Eliashberg (no auxiliary Ising variables)",
+        "issue_3849_T_star_interval": [
+          1.005,
+          1.02
+        ],
+        "issue_3849_max_guaranteed_Delta_Tc": 2.5499999999999997e-26,
+        "this_work_T4_Tc2": 0.0382623291016,
+        "this_work_T4_lam_d_ratio_at_Tstar": 2.788262720600228
+      },
+      "flag_reason": "Scope distinction: #3849 already proves existence in a 32-patch Ising reduced model at infinitesimal g<=1e-12; this submission targets the still-open continuum/2D-lattice Eliashberg & spectral sum-rule classification.",
+      "flagged": true,
+      "id": "AUD-07",
+      "printed_in_pdf": "0.0251 g^2 < Delta Tc < 0.0255 g^2 for 0 < g <= 1e-12, T* in (1.005, 1.020)",
+      "source": "Physics Commons #3849 (accepted 2026-12-21, 32-patch Ising reduced model)"
+    },
+    {
+      "computed_metric": {
+        "rel_diff_Nk_32_vs_64": 0.0015008966318534056,
+        "rel_diff_Npos_48_vs_64": 0.00010579504256663191
+      },
+      "flag_reason": "none",
+      "flagged": false,
+      "id": "AUD-08",
+      "printed_in_pdf": "N/A (internal C++17 sweep)",
+      "source": "Internal convergence check: Theorem 4 (Nk=32 vs 64, N=48 vs 64)"
+    }
+  ],
+  "flagged_count": 4,
+  "manual_reading_only": [
+    {
+      "id": "MAN-01",
+      "note": "Read Sec. on spin-fluctuation pairing, Eqs. (17)-(18), and p. 47 normal-state spectral-weight remark.",
+      "source": "D. J. Scalapino, Rev. Mod. Phys. 84, 1383-1417 (2012), arXiv:1207.4093"
+    },
+    {
+      "id": "MAN-02",
+      "note": "Crossref-verified metadata; cited by 1802.08007 for ~50% lambda_d increase using 5 K vs 70 K INS data.",
+      "source": "T. Dahm et al., Nature Physics 5, 217-221 (2009), DOI 10.1038/nphys1180"
+    },
+    {
+      "id": "MAN-03",
+      "note": "Crossref-verified metadata; establishes d-wave momentum-transfer sign mechanism (reason #3087 was declined).",
+      "source": "D. J. Scalapino, E. Loh, J. E. Hirsch, Phys. Rev. B 34, 8190-8192 (1986), DOI 10.1103/PhysRevB.34.8190"
+    },
+    {
+      "id": "MAN-04",
+      "note": "Crossref-verified metadata; pair breaking by low-frequency inelastic magnetic scattering.",
+      "source": "A. J. Millis, S. Sachdev, C. M. Varma, Phys. Rev. B 37, 4975-4986 (1988), DOI 10.1103/PhysRevB.37.4975"
+    },
+    {
+      "id": "MAN-05",
+      "note": "Two-patch R=I vs R=sigma_x sign switch; declined because frequency shift at fixed R lowered Tc gain.",
+      "source": "Physics Commons #3087 (closed/declined 2026-12-18)"
+    },
+    {
+      "id": "MAN-06",
+      "note": "Checked arXiv/APS/web for Bergmann-Rainer d-wave spin-fluctuation functional derivatives and DFT+FLEX/RPA studies; no paper solving the exact P_{0,d}(T_*)-and-sum-rule-constrained Eliashberg redistribution classification was found (note: arXiv API returned HTTP 429 during search, recorded honestly in log.md).",
+      "source": "2024-2026 web literature survey"
+    }
+  ],
+  "primary_source_facts_loaded": true
+}
