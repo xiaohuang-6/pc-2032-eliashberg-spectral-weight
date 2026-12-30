@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Theorem 2: Exact monotonicity NO-GO for strictly upward spectral-weight shifts
-and three-pole convex-hull GO theorem at strictly matched P_{0,d}(T_*) and fixed
-spectral sum rules (area, equal_time, static, fsum) in FS-projected d-wave Eliashberg."""
+and two-sided three-pole pinching demonstrations (NOT low-to-high shifts) at
+strictly matched P_{0,d}(T_*) and fixed spectral sum rules (area, equal_time,
+static, fsum) in FS-projected d-wave Eliashberg."""
 
 from __future__ import annotations
 
@@ -279,6 +280,38 @@ def construct_finite_3pole_demo(mode: str, gamma_d: float = -0.85, T_star: float
             "Tc2_over_Tc1": tc2_t / tc1_t,
         })
 
+    g2_tot_1 = g1_sol + g3_sol
+    iw_up = g1_sol * wf1
+    iw_down = g3_sol * wf3
+    mean_w_1 = (g1_sol * w1 + g3_sol * w3) / g2_tot_1
+    frac_up_area = g1_sol / g2_tot_1
+    frac_down_area = g3_sol / g2_tot_1
+    frac_up_iw = iw_up / Iw_target
+    frac_down_iw = iw_down / Iw_target
+    redistribution = {
+        "shift_type": "two-sided pinching (NOT a low-to-high shift)",
+        "is_low_to_high_shift": False,
+        "w_low_to_mid": [w1, w2],
+        "w_high_to_mid": [w3, w2],
+        "g2_up": g1_sol,
+        "g2_down": g3_sol,
+        "g2_total_1": g2_tot_1,
+        "g2_total_2": g2_t,
+        "net_area_ratio_2_over_1": g2_t / g2_tot_1,
+        "frac_up_area": frac_up_area,
+        "frac_down_area": frac_down_area,
+        "Iw_up": iw_up,
+        "Iw_down": iw_down,
+        "frac_up_Iw": frac_up_iw,
+        "frac_down_Iw": frac_down_iw,
+        "mean_w_area_1": mean_w_1,
+        "mean_w_area_2": w2,
+        "mean_w_area_ratio_2_over_1": w2 / mean_w_1,
+        "dominant_area_direction": "downward (high-to-low)" if frac_down_area > 0.5 else "upward (low-to-high)",
+        "dominant_Iw_direction": "downward (high-to-low)" if frac_down_iw > 0.5 else "upward (low-to-high)",
+    }
+    moment_ratios = {k: m2[k] / m1[k] for k in m1}
+
     return {
         "mode": mode,
         "gamma_d": gamma_d,
@@ -298,6 +331,8 @@ def construct_finite_3pole_demo(mode: str, gamma_d: float = -0.85, T_star: float
         "Tc2_over_Tc1": Tc2 / Tc1,
         "moments_1_at_T_star": m1,
         "moments_2_at_T_star": m2,
+        "moment_ratios_2_over_1": moment_ratios,
+        "redistribution": redistribution,
         "uv_cutoff_checks": uv_checks,
     }
 
@@ -351,13 +386,20 @@ def main() -> None:
     for mode in ["area", "equal_time", "static", "fsum"]:
         demos_3pole[mode] = construct_finite_3pole_demo(mode, gamma_d=-0.85, T_star=0.08, Wc=40.0)
         d = demos_3pole[mode]
-        print(f"  3-pole [{mode:10s}]: Tc1={d['Tc1']:.6f} -> Tc2={d['Tc2']:.6f} ({d['Tc2_over_Tc1']:.4f}x), |dP0|={d['abs_P0_diff']:.2e}")
+        rd = d["redistribution"]
+        print(
+            f"  3-pole pinch [{mode:10s}]: Tc1={d['Tc1']:.6f} -> Tc2={d['Tc2']:.6f} "
+            f"({d['Tc2_over_Tc1']:.4f}x), |dP0|={d['abs_P0_diff']:.2e}, "
+            f"area {rd['frac_up_area']*100:.2f}% up / {rd['frac_down_area']*100:.2f}% down, "
+            f"I_w {rd['frac_up_Iw']*100:.2f}% up / {rd['frac_down_Iw']*100:.2f}% down, "
+            f"<w>_area {rd['mean_w_area_1']:.3f}->{rd['mean_w_area_2']:.2f}"
+        )
 
     up_p0 = construct_strictly_upward_P0_only_demo(gamma_d=-0.85, T_star=0.08, Wc=40.0)
     print(f"  Upward P0-only [gd=-0.85]: w={up_p0['w1']}->{up_p0['w2']}, Tc1={up_p0['Tc1']:.6f} -> Tc2={up_p0['Tc2']:.6f} ({up_p0['Tc2_over_Tc1']:.4f}x)")
 
     out = {
-        "theorem": "Theorem 2 — Monotonicity NO-GO and 3-pole convex-hull GO in FS-projected d-wave Eliashberg",
+        "theorem": "Theorem 2 — Monotonicity NO-GO for upward shifts and two-sided 3-pole pinching (not low-to-high) in FS-projected d-wave Eliashberg",
         "nogo_proof": nogo,
         "convex_hull_curves": {"gamma_d_-1.0": hull_m1, "gamma_d_-0.85": hull_85},
         "finite_3pole_demos": demos_3pole,

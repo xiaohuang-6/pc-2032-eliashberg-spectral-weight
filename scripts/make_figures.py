@@ -80,7 +80,7 @@ def main() -> None:
     axes[0].axhline(0.0, color="k", lw=0.7)
     axes[0].set_xlabel(r"$-\delta P_{0,d}(T)/\delta g$ (fixed area)")
     axes[0].set_ylabel(r"$\delta \lambda_d / \delta g$")
-    axes[0].set_title(r"(a) Strict concavity: 3-pole GO at fixed $(I_{\mathrm{area}}, P_{0,d})$")
+    axes[0].set_title(r"(a) Concavity: 2-pole $\to$ 1-pole pinch (fixed $I_{\mathrm{area}}, P_{0,d}$)")
     axes[0].legend(fontsize=8, loc="lower left")
 
     modes = ["area", "equal_time", "static", "fsum"]
@@ -88,11 +88,15 @@ def main() -> None:
     ratios = [t2["finite_3pole_demos"][m]["Tc2_over_Tc1"] for m in modes]
     bars = axes[1].bar(labels, ratios, color=["#1b6ca8", "#2a8c55", "#d9822b", "#6f42c1"], width=0.55)
     axes[1].axhline(1.0, color="k", lw=0.9, ls="--")
-    for b, r in zip(bars, ratios):
-        axes[1].text(b.get_x() + b.get_width() / 2.0, r + 0.02, f"{r:.3f}x", ha="center", va="bottom", fontsize=8.5)
-    axes[1].set_ylim(0.9, max(ratios) * 1.18)
+    for b, r, m in zip(bars, ratios, modes):
+        rd = t2["finite_3pole_demos"][m]["redistribution"]
+        fa_dn = rd["frac_down_area"] * 100.0
+        fi_dn = rd["frac_down_Iw"] * 100.0
+        txt = f"{r:.2f}x\n{fa_dn:.0f}%↓ area" if m == "area" else f"{r:.2f}x\n{fa_dn:.0f}%↓ area\n{fi_dn:.0f}%↓ $I_w$"
+        axes[1].text(b.get_x() + b.get_width() / 2.0, r + 0.08, txt, ha="center", va="bottom", fontsize=7.6)
+    axes[1].set_ylim(0.9, max(ratios) * 1.32)
     axes[1].set_ylabel(r"$T_{c,2} / T_{c,1}$ (exact $P_{0,d}(T_*)$ & sum-rule match)")
-    axes[1].set_title(r"(b) Finite 2-pole $\to$ 1-pole $T_c$ boost ($\gamma_d=-0.85$)")
+    axes[1].set_title(r"(b) Two-sided pinch $T_c$ boost (not low$\to$high; $\gamma_d=-0.85$)")
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig2_convex_hull_nogo.png", bbox_inches="tight")
     plt.close(fig)

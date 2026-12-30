@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Theorem 1: Exact linearized d-wave Eliashberg functional derivatives,
 m=0 Anderson-like cancellation vs pair-breaking dichotomy, high-omega scaling,
-and strong-coupling pairing ceiling."""
+and fixed-(omega_b/T) strong-coupling reachability ceiling."""
 
 from __future__ import annotations
 
@@ -86,7 +86,13 @@ def symbolic_proofs() -> dict:
         assert all(idx >= M - n for idx in indices), f"Unexpected index in diff: {indices}"
         telescoping_verified.append({"n": n, "min_tail_index": min(indices) if indices else None})
 
-    # 5. Exact strong-coupling linearity: M(gamma_d) = (-gamma_d) * M(-1) because Z_n is gamma_d-independent.
+    # 5. Exact coupling monotonicity & fixed-(wb/T) strong-coupling limit:
+    # For Z_n = 1 + g^2 z_n and K = g^2 K_tilde, Hellmann-Feynman gives:
+    # d(lam_d)/d(g^2) = (lam_d/g^2) * sum_n psi_n^2 * (1 - g^2 z_n / (1 + g^2 z_n)) = (lam_d/g^2) * sum_n psi_n^2 / Z_n > 0.
+    g2_s, z_s, psi2_s = sp.symbols("g2 z psi2", positive=True)
+    Z_s = 1 + g2_s * z_s
+    dlam_dg2 = sp.simplify(lam_d * psi2_s / g2_s - lam_d * psi2_s * z_s / Z_s)
+    assert sp.simplify(dlam_dg2 - lam_d * psi2_s / (g2_s * Z_s)) == 0
     return {
         "D_zero": str(D_zero),
         "D_low_omega_O3": str(D_low_w),
@@ -94,6 +100,7 @@ def symbolic_proofs() -> dict:
         "m0_residue_formula": str(expected_m0),
         "m0_exact_cancel_at_gd_minus1_lam_1": True,
         "dD_dw_formula": str(expected_dD_dw),
+        "dlam_dg2_identity": str(dlam_dg2),
         "telescoping_checks": telescoping_verified,
     }
 
@@ -122,6 +129,26 @@ def solve_fs(gamma_d: float, poles: list[tuple[float, float]], T: float, N: int 
     if psi[0] < 0:
         psi = -psi
     return float(evals[-1]), psi, Z, P0, lam, wn
+
+
+def solve_fs_strong_coupling_inf(gamma_d: float, wb: float, T: float, N: int = 500) -> float:
+    """Exact g^2 -> infinity limit of FS-projected Eliashberg at fixed wb/T
+    (obtained by dropping the bare 1 in Z_n; g^2 cancels out identically)."""
+    assert T > 0.0 and wb > 0.0 and N >= 16
+    ns = np.arange(N)
+    wn = (2 * ns + 1) * np.pi * T
+    ms = np.arange(2 * N + 1)
+    nu_m = 2 * np.pi * T * ms
+    lam = 2.0 * wb / (nu_m**2 + wb**2)
+    cs = np.empty(N)
+    cs[0] = lam[0]
+    cs[1:] = lam[0] + 2.0 * np.cumsum(lam[1:N])
+    Z_inf = (np.pi * T / wn) * cs
+    sq = 1.0 / np.sqrt(wn * Z_inf)
+    K = (-gamma_d) * (lam[np.abs(ns[:, None] - ns[None, :])] + lam[ns[:, None] + ns[None, :] + 1])
+    A = np.pi * T * (sq[:, None] * K * sq[None, :])
+    evals = np.linalg.eigvalsh(A)
+    return float(evals[-1])
 
 
 def br_derivative(gamma_d: float, poles: list[tuple[float, float]], T: float, w_arr: np.ndarray, N: int = 400):
@@ -395,25 +422,67 @@ def main() -> None:
                 "eta_peak": float((dlam / (-dP0))[ie]),
             })
 
-    # 4. Exact strong-coupling ceiling Lambda_inf(wb/T) and threshold |gamma_d*| = 1/Lambda_inf
+    # 4. Fixed-(wb/T) strong-coupling ceiling Lambda_inf(wb/T) and reachability bound
+    #    |gamma_d| >= 1/Lambda_inf(wb/T) required for Tc/wb >= T/wb (NOT Tc > 0!).
+    #    As wb/T -> inf, Lambda_inf(wb/T) grows logarithmically (~ ln(2 e^gamma wb / (pi T))).
+    euler_gamma = 0.5772156649015329
     ceiling_rows = []
-    for wb_r in [1.0, 2.0, 4.0, 6.0, 10.0, 15.0, 25.0]:
+    for wb_r in [1.0, 2.0, 4.0, 6.0, 10.0, 15.0, 25.0, 50.0, 100.0]:
         wb_v = wb_r * T
-        l10 = solve_fs(-1.0, [(10.0, wb_v)], T, 500)[0]
-        l100 = solve_fs(-1.0, [(100.0, wb_v)], T, 500)[0]
-        l1000 = solve_fs(-1.0, [(1000.0, wb_v)], T, 500)[0]
-        l10000 = solve_fs(-1.0, [(10000.0, wb_v)], T, 500)[0]
+        N_sc = 500 if wb_r <= 25.0 else max(500, int(round(6.0 * wb_r)))
+        l10 = solve_fs(-1.0, [(10.0, wb_v)], T, N_sc)[0]
+        l100 = solve_fs(-1.0, [(100.0, wb_v)], T, N_sc)[0]
+        l1000 = solve_fs(-1.0, [(1000.0, wb_v)], T, N_sc)[0]
+        l10000 = solve_fs(-1.0, [(10000.0, wb_v)], T, N_sc)[0]
+        l_inf = solve_fs_strong_coupling_inf(-1.0, wb_v, T, N_sc)
+        assert l10 < l100 < l1000 < l10000 < l_inf, f"Monotonicity failed at wb/T={wb_r}"
         # Verify exact linearity in -gamma_d
-        l_g85 = solve_fs(-0.85, [(1000.0, wb_v)], T, 500)[0]
+        l_g85 = solve_fs(-0.85, [(1000.0, wb_v)], T, N_sc)[0]
         assert abs(l_g85 - 0.85 * l1000) < 1e-13
         ceiling_rows.append({
             "wb_over_T": wb_r,
+            "N_sc": N_sc,
             "Lambda_g10": l10,
             "Lambda_g100": l100,
             "Lambda_g1000": l1000,
             "Lambda_g10000": l10000,
+            "Lambda_inf": l_inf,
             "gamma_d_abs_min_at_10000": 1.0 / l10000,
+            "gamma_d_abs_min_inf": 1.0 / l_inf,
+            "log_asymp_2egamma_wb_over_piT": float(np.log(2.0 * np.exp(euler_gamma) * wb_r / np.pi)),
         })
+    for r_prev, r_next in zip(ceiling_rows[:-1], ceiling_rows[1:]):
+        assert r_next["Lambda_inf"] > r_prev["Lambda_inf"], "Lambda_inf must increase with wb/T"
+    assert ceiling_rows[-1]["Lambda_inf"] > ceiling_rows[3]["Lambda_inf"] + 2.0
+
+    # Explicit verification that |gamma_d| = 0.5 < 0.5635 still has finite Tc > 0!
+    def _n_ce(t: float) -> int:
+        return max(500, int(round(6.0 / t)))
+
+    tc_gd05_g1 = float(brentq(lambda t: solve_fs(-0.5, [(1.0, 1.0)], t, _n_ce(t))[0] - 1.0, 0.015, 0.15, xtol=1e-12))
+    tc_gd05_conv = {
+        str(Nc): float(brentq(lambda t: solve_fs(-0.5, [(1.0, 1.0)], t, Nc)[0] - 1.0, 0.015, 0.15, xtol=1e-12))
+        for Nc in [200, 400, 800]
+    }
+    tc_gd05_g10000 = float(brentq(lambda t: solve_fs(-0.5, [(10000.0, 1.0)], t, _n_ce(t))[0] - 1.0, 0.05, 0.25, xtol=1e-12))
+    tc_gd05_inf = float(brentq(lambda t: solve_fs_strong_coupling_inf(-0.5, 1.0, t, _n_ce(t)) - 1.0, 0.05, 0.25, xtol=1e-12))
+    gd_wb6_inf = -ceiling_rows[3]["gamma_d_abs_min_inf"]
+    tc_check_wb6 = float(brentq(lambda t: solve_fs_strong_coupling_inf(gd_wb6_inf, 1.0, t, _n_ce(t)) - 1.0, 0.08, 0.30, xtol=1e-12))
+    assert 0.04 < tc_gd05_g1 < 0.045, f"Unexpected Tc for gd=-0.5,g2=1,wb=1: {tc_gd05_g1}"
+    assert tc_gd05_g1 < tc_gd05_g10000 < tc_gd05_inf
+    assert abs(tc_check_wb6 - 1.0 / 6.0) < 1e-6, f"Expected Tc/wb=1/6 at gd={gd_wb6_inf}, got {tc_check_wb6}"
+    counterexample_gd_m05 = {
+        "gamma_d": -0.5,
+        "g2": 1.0,
+        "wb": 1.0,
+        "Tc": tc_gd05_g1,
+        "wb_over_Tc": 1.0 / tc_gd05_g1,
+        "Tc_N_convergence": tc_gd05_conv,
+        "Tc_at_g2_10000": tc_gd05_g10000,
+        "Tc_at_g2_inf": tc_gd05_inf,
+        "wb6_threshold_gamma_d": gd_wb6_inf,
+        "wb6_threshold_Tc_over_wb_inf": tc_check_wb6,
+    }
 
     # 5. Finite-difference cross-check of Hellmann-Feynman formula
     g2c_85 = br_curves["-0.85"]["g2c"]
@@ -443,13 +512,14 @@ def main() -> None:
     assert abs(arb_m1["low_w_linear_check"]["ratio_d2_over_d1"] - 2.0) < 1e-6, f"ratio={arb_m1['low_w_linear_check']}"
 
     out = {
-        "theorem": "Theorem 1 — Exact linearized d-wave Eliashberg functional derivatives and strong-coupling ceiling",
+        "theorem": "Theorem 1 — Exact linearized d-wave Eliashberg functional derivatives and fixed-(omega_b/T) strong-coupling ceiling",
         "parameters": {"T": T, "wb": wb, "wb_over_T": wb / T, "N_main": N_main},
         "sympy_proofs": sym,
         "convergence_N": conv_rows,
         "br_curves": br_curves,
         "base_frequency_scan": base_scan,
         "strong_coupling_ceiling": ceiling_rows,
+        "strong_coupling_counterexample_gd_m05": counterexample_gd_m05,
         "hf_vs_fd_checks": fd_checks,
         "arb_80dps_certs": {"gamma_d_-1.0": arb_m1, "gamma_d_-0.85": arb_85},
     }
@@ -459,7 +529,9 @@ def main() -> None:
     print(f"  gd=-1.00: g2c={br_curves['-1.00']['g2c']:.6f}, w_opt/T={br_curves['-1.00']['omega_opt_over_T']:.3f}, w_eta/T={br_curves['-1.00']['omega_eta_opt_over_T']:.2f}, hi_slope={br_curves['-1.00']['high_w_log_slope']:.4f}")
     print(f"  gd=-0.85: g2c={br_curves['-0.85']['g2c']:.6f}, w0/T={br_curves['-0.85']['omega_0_over_T']:.4f}, w_opt/T={br_curves['-0.85']['omega_opt_over_T']:.3f}, hi_slope={br_curves['-0.85']['high_w_log_slope']:.4f}")
     print(f"  Arb residuals: m1={arb_m1['residual_l2_upper']:.2e}, 85={arb_85['residual_l2_upper']:.2e}, c_m0(-1)={arb_m1['c_m0_mid']:.2e}, c_m0(-0.85)={arb_85['c_m0_mid']:.6f}")
-    print(f"  Strong-coupling Lambda(wb/T=6, g2=10000)={ceiling_rows[3]['Lambda_g10000']:.6f}, |gamma_d*|={ceiling_rows[3]['gamma_d_abs_min_at_10000']:.6f}")
+    print(f"  Fixed wb/T=6 ceiling: Lambda(g2=10000)={ceiling_rows[3]['Lambda_g10000']:.6f}, Lambda_inf={ceiling_rows[3]['Lambda_inf']:.6f}, |gamma_d|_min_inf={ceiling_rows[3]['gamma_d_abs_min_inf']:.6f} (bound on Tc/wb<=1/6, NOT Tc=0)")
+    print(f"  Fixed wb/T=100 ceiling: Lambda_inf={ceiling_rows[-1]['Lambda_inf']:.6f}, |gamma_d|_min_inf={ceiling_rows[-1]['gamma_d_abs_min_inf']:.6f}")
+    print(f"  Counterexample gd=-0.5, g2=1, wb=1: Tc={tc_gd05_g1:.6f} (wb/Tc={1.0/tc_gd05_g1:.2f}), Tc(g2=inf)={tc_gd05_inf:.6f}")
 
 
 if __name__ == "__main__":

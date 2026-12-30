@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""32 adversarial tamper and negative-control tests for PC-2032."""
+"""34 adversarial tamper and negative-control tests for PC-2032."""
 
 from __future__ import annotations
 
@@ -190,6 +190,18 @@ def main() -> None:
         ("hygiene_rejects_unbalanced_dollar", _hygiene_unbalanced_math),
         ("hygiene_rejects_scratch_path_leak", _hygiene_path_leak),
         ("manifest_rejects_bitflip", _manifest_sha_tamper),
+    ]
+
+    # 33-34: Round-1 review regression tests (fixed-wb/T ceiling + 3-pole direction honesty)
+    def _t1_false_tc0_claim():
+        ce = t1["strong_coupling_counterexample_gd_m05"]
+        assert ce["Tc"] <= 0.0 or ce["Tc"] >= 0.05
+    def _t2_3pole_mislabelled_upward():
+        rd = t2["finite_3pole_demos"]["area"]["redistribution"]
+        assert rd["is_low_to_high_shift"] is True or rd["frac_down_area"] <= 0.5
+    tests += [
+        ("t1_gd_m05_has_finite_Tc_not_zero", _t1_false_tc0_claim),
+        ("t2_3pole_area_records_downward_majority", _t2_3pole_mislabelled_upward),
     ]
 
     assert 26 <= len(tests) <= 36

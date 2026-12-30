@@ -52,6 +52,26 @@
       "fsum": 0.325,
       "static": 2.6
     },
+    "redistribution": {
+      "a_down": 0.592914202846,
+      "a_up": 0.0570857971537,
+      "dominant_area_direction": "downward (high-to-low)",
+      "frac_down_area": 0.9121756966861538,
+      "frac_up_area": 0.0878243033133846,
+      "is_low_to_high_shift": false,
+      "mean_w_area_1": 2.37604802654967,
+      "mean_w_area_2": 0.5,
+      "mean_w_area_ratio_2_over_1": 0.2104334569053576,
+      "shift_type": "two-sided pinching (NOT a low-to-high shift)",
+      "w_high_to_mid": [
+        2.6,
+        0.5
+      ],
+      "w_low_to_mid": [
+        0.05,
+        0.5
+      ]
+    },
     "wa1": 0.05,
     "wa2": 0.5,
     "wa3": 2.6

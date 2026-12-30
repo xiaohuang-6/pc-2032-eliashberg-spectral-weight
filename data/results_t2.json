@@ -2153,6 +2153,12 @@
       "lam_d_1_at_T_star": 0.7481087125744259,
       "lam_d_2_at_T_star": 0.8875020138191564,
       "mode": "area",
+      "moment_ratios_2_over_1": {
+        "area": 1.0,
+        "equal_time": 0.8116804254384458,
+        "fsum": 0.22783382297804702,
+        "static": 0.8892891425650381
+      },
       "moments_1_at_T_star": {
         "area": 0.4,
         "equal_time": 0.49637231770675927,
@@ -2181,6 +2187,34 @@
           "omega": 0.45
         }
       ],
+      "redistribution": {
+        "Iw_down": 0.3581625623717208,
+        "Iw_up": 0.041837437628279246,
+        "dominant_Iw_direction": "downward (high-to-low)",
+        "dominant_area_direction": "downward (high-to-low)",
+        "frac_down_Iw": 0.8954064059293019,
+        "frac_down_area": 0.8954064059293019,
+        "frac_up_Iw": 0.10459359407069811,
+        "frac_up_area": 0.10459359407069811,
+        "g2_down": 0.3581625623717208,
+        "g2_total_1": 0.4,
+        "g2_total_2": 0.4,
+        "g2_up": 0.041837437628279246,
+        "is_low_to_high_shift": false,
+        "mean_w_area_1": 1.975123772747999,
+        "mean_w_area_2": 0.45,
+        "mean_w_area_ratio_2_over_1": 0.22783382297804702,
+        "net_area_ratio_2_over_1": 1.0,
+        "shift_type": "two-sided pinching (NOT a low-to-high shift)",
+        "w_high_to_mid": [
+          2.2,
+          0.45
+        ],
+        "w_low_to_mid": [
+          0.05,
+          0.45
+        ]
+      },
       "uv_cutoff_checks": [
         {
           "Delta_P0": 4.440892098500626e-16,
@@ -2220,6 +2254,12 @@
       "lam_d_1_at_T_star": 0.6884481781359707,
       "lam_d_2_at_T_star": 0.8875020138191564,
       "mode": "equal_time",
+      "moment_ratios_2_over_1": {
+        "area": 1.4108328758488273,
+        "equal_time": 1.0000000000000002,
+        "fsum": 0.35133985960649,
+        "static": 0.7785065141828977
+      },
       "moments_1_at_T_star": {
         "area": 0.28352046996306357,
         "equal_time": 0.4028956940120897,
@@ -2248,6 +2288,34 @@
           "omega": 0.45
         }
       ],
+      "redistribution": {
+        "Iw_down": 0.23169694211475478,
+        "Iw_up": 0.17119875189733497,
+        "dominant_Iw_direction": "downward (high-to-low)",
+        "dominant_area_direction": "downward (high-to-low)",
+        "frac_down_Iw": 0.5750792216404333,
+        "frac_down_area": 0.8172141579209835,
+        "frac_up_Iw": 0.42492077835956665,
+        "frac_up_area": 0.18278584207901644,
+        "g2_down": 0.2316969421142265,
+        "g2_total_1": 0.28352046996306357,
+        "g2_total_2": 0.4,
+        "g2_up": 0.05182352784883706,
+        "is_low_to_high_shift": false,
+        "mean_w_area_1": 1.8070104395301148,
+        "mean_w_area_2": 0.45,
+        "mean_w_area_ratio_2_over_1": 0.24903010528097203,
+        "net_area_ratio_2_over_1": 1.4108328758488273,
+        "shift_type": "two-sided pinching (NOT a low-to-high shift)",
+        "w_high_to_mid": [
+          2.2,
+          0.45
+        ],
+        "w_low_to_mid": [
+          0.05,
+          0.45
+        ]
+      },
       "uv_cutoff_checks": [
         {
           "Delta_P0": -4.440892098500626e-16,
@@ -2287,6 +2355,12 @@
       "lam_d_1_at_T_star": 0.646280462643063,
       "lam_d_2_at_T_star": 0.8875020138191564,
       "mode": "fsum",
+      "moment_ratios_2_over_1": {
+        "area": 2.7531469581322203,
+        "equal_time": 1.3662510570732638,
+        "fsum": 1.0,
+        "static": 0.6656139014722106
+      },
       "moments_1_at_T_star": {
         "area": 0.14528828503632313,
         "equal_time": 0.29489140515298784,
@@ -2315,6 +2389,34 @@
           "omega": 0.45
         }
       ],
+      "redistribution": {
+        "Iw_down": 0.17675269239349045,
+        "Iw_up": 0.0032473076065095566,
+        "dominant_Iw_direction": "downward (high-to-low)",
+        "dominant_area_direction": "downward (high-to-low)",
+        "frac_down_Iw": 0.9819594021860579,
+        "frac_down_area": 0.5529842470509297,
+        "frac_up_Iw": 0.01804059781394198,
+        "frac_up_area": 0.4470157529490703,
+        "g2_down": 0.08034213290613201,
+        "g2_total_1": 0.14528828503632313,
+        "g2_total_2": 0.4,
+        "g2_up": 0.06494615213019113,
+        "is_low_to_high_shift": false,
+        "mean_w_area_1": 1.2389161311594992,
+        "mean_w_area_2": 0.45,
+        "mean_w_area_ratio_2_over_1": 0.3632207125908078,
+        "net_area_ratio_2_over_1": 2.7531469581322203,
+        "shift_type": "two-sided pinching (NOT a low-to-high shift)",
+        "w_high_to_mid": [
+          2.2,
+          0.45
+        ],
+        "w_low_to_mid": [
+          0.05,
+          0.45
+        ]
+      },
       "uv_cutoff_checks": [
         {
           "Delta_P0": 2.220446049250313e-14,
@@ -2354,6 +2456,12 @@
       "lam_d_1_at_T_star": 0.8142873448610212,
       "lam_d_2_at_T_star": 0.8875020138191564,
       "mode": "static",
+      "moment_ratios_2_over_1": {
+        "area": 0.7958113094802981,
+        "equal_time": 0.6940920847977359,
+        "fsum": 0.174225543226423,
+        "static": 1.0
+      },
       "moments_1_at_T_star": {
         "area": 0.5026317108526878,
         "equal_time": 0.5804643257522478,
@@ -2382,6 +2490,34 @@
           "omega": 0.45
         }
       ],
+      "redistribution": {
+        "Iw_down": 0.42622071293790076,
+        "Iw_up": 1.3515570648398771,
+        "dominant_Iw_direction": "upward (low-to-high)",
+        "dominant_area_direction": "downward (high-to-low)",
+        "frac_down_Iw": 0.23974915102756916,
+        "frac_down_area": 0.9327759751495268,
+        "frac_up_Iw": 0.7602508489724309,
+        "frac_up_area": 0.06722402485047319,
+        "g2_down": 0.46884278423169085,
+        "g2_total_1": 0.5026317108526878,
+        "g2_total_2": 0.4,
+        "g2_up": 0.03378892662099693,
+        "is_low_to_high_shift": false,
+        "mean_w_area_1": 2.0554683465714834,
+        "mean_w_area_2": 0.45,
+        "mean_w_area_ratio_2_over_1": 0.21892820716533973,
+        "net_area_ratio_2_over_1": 0.7958113094802981,
+        "shift_type": "two-sided pinching (NOT a low-to-high shift)",
+        "w_high_to_mid": [
+          2.2,
+          0.45
+        ],
+        "w_low_to_mid": [
+          0.05,
+          0.45
+        ]
+      },
       "uv_cutoff_checks": [
         {
           "Delta_P0": 8.881784197001252e-16,
@@ -2774,5 +2910,5 @@
     "w1": 0.06,
     "w2": 0.8
   },
-  "theorem": "Theorem 2 \u2014 Monotonicity NO-GO and 3-pole convex-hull GO in FS-projected d-wave Eliashberg"
+  "theorem": "Theorem 2 \u2014 Monotonicity NO-GO for upward shifts and two-sided 3-pole pinching (not low-to-high) in FS-projected d-wave Eliashberg"
 }

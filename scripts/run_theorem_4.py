@@ -236,6 +236,22 @@ def main() -> None:
     a3["moments_1"] = ma1
     a3["moments_2"] = ma2
     a3["moment_ratios_2_over_1"] = {k: ma2[k] / ma1[k] for k in ma1}
+    a_tot = a3["a_tot"]
+    mean_w_2d_1 = (a3["a1"] * a3["wa1"] + a3["a3"] * a3["wa3"]) / a_tot
+    a3["redistribution"] = {
+        "shift_type": "two-sided pinching (NOT a low-to-high shift)",
+        "is_low_to_high_shift": False,
+        "w_low_to_mid": [a3["wa1"], a3["wa2"]],
+        "w_high_to_mid": [a3["wa3"], a3["wa2"]],
+        "a_up": a3["a1"],
+        "a_down": a3["a3"],
+        "frac_up_area": a3["a1"] / a_tot,
+        "frac_down_area": a3["a3"] / a_tot,
+        "mean_w_area_1": mean_w_2d_1,
+        "mean_w_area_2": a3["wa2"],
+        "mean_w_area_ratio_2_over_1": a3["wa2"] / mean_w_2d_1,
+        "dominant_area_direction": "downward (high-to-low)" if a3["a3"] > a3["a1"] else "upward (low-to-high)",
+    }
 
     # Verify key physics assertions
     assert sm["lam1_Ts"] < 1.0 and sm["lam2_Ts"] < 1.0, f"not normal state: {sm}"
@@ -260,7 +276,13 @@ def main() -> None:
     print(f"Wrote {out_path}")
     tc1_s = f"{sm['Tc1']:.5f}" if sm["Tc1"] > 0 else f"<{sm['T_lo']:.3f} (lam={sm['lam1_at_Tlo']:.3f})"
     print(f"  2D static-matched [xi={l2d['model']['xi_corr']}, chi0={chi0}, T*={Ts}]: w={sm['w1']}->{sm['w2']:.4f}, lam(T*): {sm['lam1_Ts']:.4f}->{sm['lam2_Ts']:.4f}, Tc1={tc1_s}, Tc2={sm['Tc2']:.5f}")
-    print(f"  2D 3-pole fixed-(area,P0) [a={a3['a_tot']}]: a1={a3['a1']:.4f}, a3={a3['a3']:.4f}, lam(T*): {a3['lam1_Ts']:.4f}->{a3['lam2_Ts']:.4f}")
+    print(
+        f"  2D 3-pole pinch fixed-(area,P0) [a={a3['a_tot']}]: a1={a3['a1']:.4f} "
+        f"({a3['redistribution']['frac_up_area']*100:.2f}% up {a3['wa1']}->{a3['wa2']}), "
+        f"a3={a3['a3']:.4f} ({a3['redistribution']['frac_down_area']*100:.2f}% down {a3['wa3']}->{a3['wa2']}), "
+        f"<w> {a3['redistribution']['mean_w_area_1']:.3f}->{a3['wa2']:.2f}, "
+        f"lam(T*): {a3['lam1_Ts']:.4f}->{a3['lam2_Ts']:.4f}"
+    )
     print(f"  Controls: FM=({l2d['controls']['fm']['lam1']:.4f},{l2d['controls']['fm']['lam2']:.4f}), IC=({l2d['controls']['ic']['lam1']:.4f},{l2d['controls']['ic']['lam2']:.4f}), bareG0=({l2d['controls']['bare_G0']['lam1']:.4f},{l2d['controls']['bare_G0']['lam2']:.4f})")
 
 

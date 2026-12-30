@@ -7,7 +7,7 @@ export PYTHONDONTWRITEBYTECODE=1
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
 
-echo "=== [1/9] Runtime guard refusal checks (-O, -OO, PYTHONOPTIMIZE=1) ==="
+echo "=== [1/7] Runtime guard refusal checks (-O, -OO, PYTHONOPTIMIZE=1) ==="
 for flag in "-O" "-OO"; do
   set +e
   python3 "$flag" scripts/prove_theorem_1.py >/dev/null 2>&1
@@ -28,7 +28,7 @@ if [ "$rc" -ne 2 ]; then
 fi
 echo "Guard refusal OK (all exit 2)"
 
-echo "=== [2/9] Compile ISO C++17 solver (-Werror) ==="
+echo "=== [2/7] Compile ISO C++17 solver (-Werror) ==="
 mkdir -p build
 g++ -std=c++17 -O2 -Wall -Wextra -Werror -o build/eliashberg_2d src/eliashberg_2d.cpp
 
@@ -49,7 +49,7 @@ python3 -B scripts/run_theorem_4.py
 echo "=== [5/7] Dynamic primary-source literature audit ==="
 python3 -B scripts/audit_literature.py
 
-echo "=== [6/7] Generate figures & run 32 tamper tests ==="
+echo "=== [6/7] Generate figures & run 34 tamper tests ==="
 python3 -B scripts/make_figures.py
 python3 -B scripts/tamper_tests.py
 
