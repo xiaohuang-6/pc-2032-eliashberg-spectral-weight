@@ -32,7 +32,7 @@
     {
       "computed_metric": {
         "T1_gd_m085_wopt_over_T": 9.240710323097453,
-        "T1_gd_m100_w_eta_opt_over_T": 18.973666403162078,
+        "T1_gd_m100_w_eta_opt_over_T": 18.554499129124817,
         "T1_gd_m100_wopt_over_T": 7.474884522125258,
         "rel_diff_gd_m085_vs_10T": 0.07592896769025473
       },

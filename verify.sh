@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 FLINT_NUM_THREADS=1
 export PYTHONDONTWRITEBYTECODE=1
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -49,7 +49,7 @@ python3 -B scripts/run_theorem_4.py
 echo "=== [5/7] Dynamic primary-source literature audit ==="
 python3 -B scripts/audit_literature.py
 
-echo "=== [6/7] Generate figures & run 34 tamper tests ==="
+echo "=== [6/7] Generate figures & run 35 tamper tests ==="
 python3 -B scripts/make_figures.py
 python3 -B scripts/tamper_tests.py
 

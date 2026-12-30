@@ -34,15 +34,15 @@ $$\lambda_d \tilde{\Delta}_n = \pi T \sum_{n' \ge 0} (-\gamma_d)\left[\lambda(|n
 
 | $\gamma_d$ | $g_c^2$ | $\omega_0 / T_c$ | $\omega_{\mathrm{opt}} / T_c$ | Peak $\delta\lambda_d/\delta g$ | $\omega_{\eta,\mathrm{opt}}/T_c$ | Peak $\eta = \frac{\delta\lambda_d}{-\delta P_{0,d}}$ | High-$\omega$ log slope ($60$–$200\,T$) |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| $-1.00$ | 0.221093 | none | 7.475 | 1.9597 | 18.974 | 0.5260 | $-0.9476$ |
-| $-0.95$ | 0.250538 | 1.185 | 8.000 | 1.6395 | 18.974 | 0.4943 | $-0.9446$ |
-| $-0.90$ | 0.288916 | 1.752 | 8.581 | 1.3413 | 18.974 | 0.4625 | $-0.9409$ |
-| $-0.85$ | 0.340972 | 2.255 | 9.241 | 1.0662 | 18.974 | 0.4305 | $-0.9362$ |
-| $-0.80$ | 0.415509 | 2.750 | 10.010 | 0.8155 | 18.974 | 0.3983 | $-0.9302$ |
-| $-0.75$ | 0.530862 | 3.268 | 10.935 | 0.5903 | 18.974 | 0.3658 | $-0.9221$ |
-| $-0.70$ | 0.732495 | 3.837 | 12.089 | 0.3929 | 18.974 | 0.3333 | $-0.9105$ |
+| $-1.00$ | 0.221093 | none | 7.475 | 1.9597 | 18.554 | 0.5260 | $-0.9476$ |
+| $-0.95$ | 0.250538 | 1.185 | 8.000 | 1.6395 | 18.608 | 0.4943 | $-0.9446$ |
+| $-0.90$ | 0.288916 | 1.752 | 8.581 | 1.3413 | 18.671 | 0.4625 | $-0.9409$ |
+| $-0.85$ | 0.340972 | 2.255 | 9.241 | 1.0662 | 18.746 | 0.4305 | $-0.9362$ |
+| $-0.80$ | 0.415509 | 2.750 | 10.010 | 0.8155 | 18.836 | 0.3983 | $-0.9302$ |
+| $-0.75$ | 0.530862 | 3.268 | 10.935 | 0.5903 | 18.941 | 0.3658 | $-0.9221$ |
+| $-0.70$ | 0.732495 | 3.837 | 12.089 | 0.3929 | 19.061 | 0.3333 | $-0.9105$ |
 
-   Note that $\omega_{\mathrm{opt}}/T_c = 7.475$ at $\gamma_d = -1.00$ matches classic Bergmann–Rainer ($\sim 7\,T_c$), while $\omega_{\mathrm{opt}}/T_c = 9.24\text{–}10.01$ at $\gamma_d \in [-0.85, -0.80]$ matches Monthoux & Scalapino (1994, $\sim 10\,T_c$). Notice also that the marginal efficiency $\eta(\omega) = (\delta\lambda_d/\delta g)/(-\delta P_{0,d}/\delta g)$ peaks at $\omega/T_c \approx 18.97$ for **every** $\gamma_d$ (independent of $\gamma_d$, since $\delta\lambda_d$ scales linearly with $-\gamma_d$ while $\delta P_{0,d}$ is independent of $\gamma_d$).
+   Note that $\omega_{\mathrm{opt}}/T_c = 7.475$ at $\gamma_d = -1.00$ matches classic Bergmann–Rainer ($\sim 7\,T_c$), while $\omega_{\mathrm{opt}}/T_c = 9.24\text{–}10.01$ at $\gamma_d \in [-0.85, -0.80]$ matches Monthoux & Scalapino (1994, $\sim 10\,T_c$). Refining the maximum of the marginal efficiency $\eta(\omega) = (\delta\lambda_d/\delta g)/(-\delta P_{0,d}/\delta g)$ continuously via bounded Brent optimization shows that $\omega_{\eta,\mathrm{opt}}/T_c$ increases monotonically with decreasing $|\gamma_d|$ — from `18.554` ($\gamma_d = -1.00$) to `18.746` ($-0.85$) and `19.061` ($-0.70$) at $\omega_b/T_c = 6$ (and likewise across $\omega_b/T_c = 4, 10, 15$ in `base_frequency_scan`). Along the critical curve $\lambda_d = 1$, $g_c^2$ varies across rows (`0.221093` to `0.732495`), so $Z_n$, $\psi_n$, and $\delta P_{0,d}/\delta g$ all change with $\gamma_d$ and $\delta\lambda_d/\delta g$ is **not** simply proportional to $-\gamma_d$. (An earlier draft reported `18.974` — a single point of the 120-point $\omega$ grid — and erroneously claimed $\gamma_d$-independence; that claim is withdrawn.)
 3. **Fixed-$(\omega_b/T)$ strong-coupling reachability ceiling (NOT a $T_c = 0$ threshold):** Because $Z_n$ is independent of $\gamma_d$, $\lambda_d(\gamma_d; g^2, \omega_b/T) = (-\gamma_d)\Lambda(g^2, \omega_b/T)$. SymPy verifies the exact Hellmann–Feynman monotonicity $\frac{d\lambda_d}{d(g^2)} = \frac{\lambda_d}{g^2}\sum_n \frac{\psi_n^2}{Z_n} > 0$, so at each **fixed** ratio $\omega_b/T$, $\Lambda(g^2, \omega_b/T)$ increases monotonically with $g^2$ toward the finite homogeneous limit $\Lambda_\infty(\omega_b/T)$ (obtained by dropping the bare `1` in $Z_n$). Consequently, $|\gamma_d| < 1/\Lambda_\infty(\omega_b/T)$ bounds **$T_c/\omega_b < T/\omega_b$** at all couplings $g^2 > 0$ — it does **not** force $T_c = 0$! (An earlier version of this submission overstated the $\omega_b/T = 6$ value $0.5635$ as a $T_c = 0$ threshold at any coupling; that claim is withdrawn.) As $T/\omega_b \to 0$, $\Lambda_\infty(\omega_b/T)$ diverges logarithmically (tracking $\ln[2 e^\gamma \omega_b / (\pi T)]$), so arbitrarily small $|\gamma_d| > 0$ reaches $T_c > 0$ at fixed $\omega_b$:
 
 | $\omega_b / T$ | $N_{\mathrm{sc}}$ | $\Lambda(g^2=10^4)$ | $\Lambda_\infty$ ($g^2\to\infty$) | $1/\Lambda_\infty$ (min $|\gamma_d|$ for $T_c/\omega_b \ge T/\omega_b$) | $\ln(2 e^\gamma \omega_b / (\pi T))$ |

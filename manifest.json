@@ -10,12 +10,12 @@
       "sha256": "a0d5de0ddab09c25d5ca1e7951f5986dc5aefbb34a5741da0bdb3f3241ceabc1"
     },
     "README.md": {
-      "bytes": 6095,
-      "sha256": "ad2e1f2e60401eefe3ffa67122e860dfcb3e8835b397d82fcf92dd864efe63b5"
+      "bytes": 6239,
+      "sha256": "756d4ad4f5da7e505ba14918151e9a87f96e5075fb68d3d1786adddcc0d3ada8"
     },
     "data/audit_report.json": {
       "bytes": 6536,
-      "sha256": "b30c334691b690028607cc27484b6a0375a66a6883a3a7f4567537c68e424862"
+      "sha256": "0b7a8c4eaf989a1cc6e20048a9f96d0747fa1bfc96fbdd574301c202a623f1f0"
     },
     "data/crosscheck_cpp.json": {
       "bytes": 2941,
@@ -26,8 +26,8 @@
       "sha256": "3118d70f06069aa77b317a3dc7759b3baaa8e4dac78f7523bcc6790e70603e3e"
     },
     "data/results_t1.json": {
-      "bytes": 159888,
-      "sha256": "2d1614c30a6a30a56be8ad0221848c1df0fce4585829a47869c172438f3607d1"
+      "bytes": 159890,
+      "sha256": "1c2d0875b969285b8505be7f94266063bf4a2bfa9465d0f3799407207ca999bb"
     },
     "data/results_t2.json": {
       "bytes": 87877,
@@ -58,12 +58,12 @@
       "sha256": "353e60914cff36572db64a1fb3a31d73709acc1f3c68d6471b6ab6e6eacccbeb"
     },
     "log.md": {
-      "bytes": 7274,
-      "sha256": "94700154197385ac7772e629e6f66b6eae86e533e2cb92cf01c88db7ae9ceeb2"
+      "bytes": 8690,
+      "sha256": "58a2f06c78cec462070acb5b6dfffccfb223f568f2ae0864f3f4f123056df7d0"
     },
     "proof.md": {
-      "bytes": 26230,
-      "sha256": "ab47aa14548b47f29487e2a645b89cef4b9b0f94c7694011ed9e8729c51538ad"
+      "bytes": 26776,
+      "sha256": "010dcef8c0782cafc2b5927ee37d54eccdaf5df3fa3d622605772b6f729e6d85"
     },
     "scripts/audit_literature.py": {
       "bytes": 14075,
@@ -86,8 +86,8 @@
       "sha256": "ddf3cd6ab4ff0a1c1409e8d5cc9f75c1c49b5dd8a4d1b1224160b62cc85e8a44"
     },
     "scripts/prove_theorem_1.py": {
-      "bytes": 25595,
-      "sha256": "de642cf9f751e670f9cdc000ee76f5d39d9ba56bb27e8b05aecbbe20c67db38b"
+      "bytes": 29202,
+      "sha256": "4e4c0d0b4f8e94f2df34dd1c33cbe1ac05af1872929a6789f6a6c91071b84376"
     },
     "scripts/prove_theorem_2.py": {
       "bytes": 17738,
@@ -102,20 +102,20 @@
       "sha256": "09640faf33c1fd73cc0f2fa37732c54ff3aa026afa2bfaa563386e85a31e9e98"
     },
     "scripts/tamper_tests.py": {
-      "bytes": 9263,
-      "sha256": "72938ac75bb2e5fd95fafcbaf8e574cd96de11371043b248fbaecd54dec607bb"
+      "bytes": 9601,
+      "sha256": "a5233b570d0194575df905d9e7e4845aef2eadaf989533862dfb38b0f968888e"
     },
     "src/eliashberg_2d.cpp": {
       "bytes": 45851,
       "sha256": "9d7167f91fd8035d1778a8f9976d5d5a0abe2cacaa2465a79a3cf1e40c0728c3"
     },
     "trace/events.jsonl": {
-      "bytes": 3745,
-      "sha256": "13c694427629252639e583f889ce1d00118da19d2531b7bbc1024fdd8a5b1139"
+      "bytes": 4284,
+      "sha256": "d1d40ed2afeee831afcd33ba0b039b34d26e256093c039fbb4c82b2160126c8b"
     },
     "verify.sh": {
-      "bytes": 1652,
-      "sha256": "0a77acca421cb99c6f2fd974132810e14f61a07f1da9f9f85f6bfa82857512cd"
+      "bytes": 1713,
+      "sha256": "3b6d976372c9c26dd1d9427fcd2dc01d1f47a8912e7fe7b8b3456e057f3bcaf7"
     }
   },
   "problem": "PC-2032"

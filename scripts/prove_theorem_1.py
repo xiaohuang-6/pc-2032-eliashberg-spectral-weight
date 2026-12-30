@@ -19,7 +19,7 @@ enforce_runtime_guard()
 import flint
 import numpy as np
 import sympy as sp
-from scipy.optimize import brentq
+from scipy.optimize import brentq, minimize_scalar
 
 flint.ctx.dps = 80
 ARB_PI = flint.arb.pi()
@@ -362,9 +362,43 @@ def main() -> None:
         # High-omega power-law fit over w/T in [60, 200]
         mask_hi = (w_curve / T >= 60.0) & (w_curve / T <= 200.0)
         slope_hi, intercept_hi = np.polyfit(np.log(w_curve[mask_hi] / T), np.log(dlam[mask_hi]), 1)
-        # Efficiency eta = dlam / (-dP0)
+        # Efficiency eta = dlam / (-dP0), refined continuously via bounded Brent search
         eta = dlam / (-dP0)
         i_eta = int(np.argmax(eta))
+        if 0 < i_eta < len(w_curve) - 1:
+            ns_e = np.arange(N_main)
+            wn_e = (2 * ns_e + 1) * np.pi * T
+            nu_e = 2 * np.pi * T * np.arange(2 * N_main + 1)
+            idx_de = np.abs(ns_e[:, None] - ns_e[None, :])
+            idx_se = ns_e[:, None] + ns_e[None, :] + 1
+            wpsi_e = psi / np.sqrt(wn_e * Z)
+            psi2_Z_e = (psi**2) / Z
+
+            def _eta_scalar(wp: float) -> float:
+                dl = 2.0 * wp / (nu_e**2 + wp**2)
+                dcs = np.empty(N_main)
+                dcs[0] = dl[0]
+                dcs[1:] = dl[0] + 2.0 * np.cumsum(dl[1:N_main])
+                dZ = (np.pi * T / wn_e) * dcs
+                dp0 = -2.0 * np.pi * T * np.sum(dZ / (wn_e * Z**2))
+                dK = (-gd) * (dl[idx_de] + dl[idx_se])
+                dlm = float(np.pi * T * (wpsi_e @ (dK @ wpsi_e))) - lam0 * float(np.sum(psi2_Z_e * dZ))
+                return float(dlm / (-dp0))
+
+            res_eta = minimize_scalar(
+                lambda wp: -_eta_scalar(float(wp)),
+                bounds=(float(w_curve[i_eta - 1]), float(w_curve[i_eta + 1])),
+                method="bounded",
+                options={"xatol": 1e-11},
+            )
+            w_eta_opt = float(res_eta.x)
+            eta_pk = _eta_scalar(w_eta_opt)
+            # Sanity check against direct br_derivative at the refined optimum
+            _, _, _, _, dl_chk, _, _, dp_chk = br_derivative(gd, [(g2c, wb)], T, np.array([w_eta_opt]), N_main)
+            assert abs(eta_pk - float(dl_chk[0] / (-dp_chk[0]))) < 1e-13
+        else:
+            w_eta_opt = float(w_curve[i_eta])
+            eta_pk = float(eta[i_eta])
         br_curves[f"{gd:.2f}"] = {
             "reachable": True,
             "gamma_d": gd,
@@ -376,8 +410,8 @@ def main() -> None:
             "omega_0_over_T": w0_over_T,
             "omega_opt_over_T": w_opt / T,
             "dlam_peak": float(dlam[i_opt]),
-            "omega_eta_opt_over_T": float(w_curve[i_eta] / T),
-            "eta_peak": float(eta[i_eta]),
+            "omega_eta_opt_over_T": w_eta_opt / T,
+            "eta_peak": eta_pk,
             "high_w_log_slope": float(slope_hi),
             "w_times_dlam_at_200T": float((w_curve[-1] / T) * dlam[-1]),
             "w_over_T": [float(x) for x in w_curve / T],
@@ -387,6 +421,10 @@ def main() -> None:
             "dP0_dg": [float(x) for x in dP0],
             "eta": [float(x) for x in eta],
         }
+
+    assert br_curves["-1.00"]["omega_eta_opt_over_T"] < br_curves["-0.85"]["omega_eta_opt_over_T"] < br_curves["-0.70"]["omega_eta_opt_over_T"], (
+        "Expected refined omega_eta_opt/T_c to shift upward as |gamma_d| decreases"
+    )
 
     # 3. Verify dependence of omega_0/T and omega_opt/T on base frequency wb/T
     base_scan = []
@@ -399,7 +437,7 @@ def main() -> None:
                 continue
             g2c = float(brentq(lambda g: solve_fs(gd, [(g, wb_v)], T, N_main)[0] - 1.0, 0.01, 500.0))
             wg = np.logspace(-1.5, 2.0, 160) * T
-            _, _, _, _, dlam, _, _, dP0 = br_derivative(gd, [(g2c, wb_v)], T, wg, N_main)
+            lam0_b, _, Z_b, psi_b, dlam, _, _, dP0 = br_derivative(gd, [(g2c, wb_v)], T, wg, N_main)
             w0_r = None
             if gd > -1.0:
                 idx = np.where(dlam[:-1] * dlam[1:] < 0)[0]
@@ -410,7 +448,39 @@ def main() -> None:
                         float(wg[ic]), float(wg[ic + 1])
                     )) / T
             io = int(np.argmax(dlam))
-            ie = int(np.argmax(dlam / (-dP0)))
+            eta_b = dlam / (-dP0)
+            ie = int(np.argmax(eta_b))
+            if 0 < ie < len(wg) - 1:
+                ns_b = np.arange(N_main)
+                wn_b = (2 * ns_b + 1) * np.pi * T
+                nu_b = 2 * np.pi * T * np.arange(2 * N_main + 1)
+                idx_db = np.abs(ns_b[:, None] - ns_b[None, :])
+                idx_sb = ns_b[:, None] + ns_b[None, :] + 1
+                wpsi_b = psi_b / np.sqrt(wn_b * Z_b)
+                psi2_Z_b = (psi_b**2) / Z_b
+
+                def _eta_b(wp: float) -> float:
+                    dl = 2.0 * wp / (nu_b**2 + wp**2)
+                    dcs = np.empty(N_main)
+                    dcs[0] = dl[0]
+                    dcs[1:] = dl[0] + 2.0 * np.cumsum(dl[1:N_main])
+                    dZ = (np.pi * T / wn_b) * dcs
+                    dp0 = -2.0 * np.pi * T * np.sum(dZ / (wn_b * Z_b**2))
+                    dK = (-gd) * (dl[idx_db] + dl[idx_sb])
+                    dlm = float(np.pi * T * (wpsi_b @ (dK @ wpsi_b))) - lam0_b * float(np.sum(psi2_Z_b * dZ))
+                    return float(dlm / (-dp0))
+
+                res_eb = minimize_scalar(
+                    lambda wp: -_eta_b(float(wp)),
+                    bounds=(float(wg[ie - 1]), float(wg[ie + 1])),
+                    method="bounded",
+                    options={"xatol": 1e-11},
+                )
+                w_eta_b = float(res_eb.x)
+                eta_pk_b = _eta_b(w_eta_b)
+            else:
+                w_eta_b = float(wg[ie])
+                eta_pk_b = float(eta_b[ie])
             base_scan.append({
                 "wb_over_T": wb_r,
                 "gamma_d": gd,
@@ -418,8 +488,8 @@ def main() -> None:
                 "g2c": g2c,
                 "omega_0_over_T": w0_r,
                 "omega_opt_over_T": float(wg[io] / T),
-                "omega_eta_opt_over_T": float(wg[ie] / T),
-                "eta_peak": float((dlam / (-dP0))[ie]),
+                "omega_eta_opt_over_T": w_eta_b / T,
+                "eta_peak": eta_pk_b,
             })
 
     # 4. Fixed-(wb/T) strong-coupling ceiling Lambda_inf(wb/T) and reachability bound
@@ -526,8 +596,9 @@ def main() -> None:
     out_path = Path(__file__).resolve().parent.parent / "data" / "results_t1.json"
     out_path.write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
     print(f"Wrote {out_path}")
-    print(f"  gd=-1.00: g2c={br_curves['-1.00']['g2c']:.6f}, w_opt/T={br_curves['-1.00']['omega_opt_over_T']:.3f}, w_eta/T={br_curves['-1.00']['omega_eta_opt_over_T']:.2f}, hi_slope={br_curves['-1.00']['high_w_log_slope']:.4f}")
-    print(f"  gd=-0.85: g2c={br_curves['-0.85']['g2c']:.6f}, w0/T={br_curves['-0.85']['omega_0_over_T']:.4f}, w_opt/T={br_curves['-0.85']['omega_opt_over_T']:.3f}, hi_slope={br_curves['-0.85']['high_w_log_slope']:.4f}")
+    print(f"  gd=-1.00: g2c={br_curves['-1.00']['g2c']:.6f}, w_opt/T={br_curves['-1.00']['omega_opt_over_T']:.3f}, w_eta/T={br_curves['-1.00']['omega_eta_opt_over_T']:.4f}, hi_slope={br_curves['-1.00']['high_w_log_slope']:.4f}")
+    print(f"  gd=-0.85: g2c={br_curves['-0.85']['g2c']:.6f}, w0/T={br_curves['-0.85']['omega_0_over_T']:.4f}, w_opt/T={br_curves['-0.85']['omega_opt_over_T']:.3f}, w_eta/T={br_curves['-0.85']['omega_eta_opt_over_T']:.4f}, hi_slope={br_curves['-0.85']['high_w_log_slope']:.4f}")
+    print(f"  gd=-0.70: g2c={br_curves['-0.70']['g2c']:.6f}, w_eta/T={br_curves['-0.70']['omega_eta_opt_over_T']:.4f}, eta_peak={br_curves['-0.70']['eta_peak']:.6f}")
     print(f"  Arb residuals: m1={arb_m1['residual_l2_upper']:.2e}, 85={arb_85['residual_l2_upper']:.2e}, c_m0(-1)={arb_m1['c_m0_mid']:.2e}, c_m0(-0.85)={arb_85['c_m0_mid']:.6f}")
     print(f"  Fixed wb/T=6 ceiling: Lambda(g2=10000)={ceiling_rows[3]['Lambda_g10000']:.6f}, Lambda_inf={ceiling_rows[3]['Lambda_inf']:.6f}, |gamma_d|_min_inf={ceiling_rows[3]['gamma_d_abs_min_inf']:.6f} (bound on Tc/wb<=1/6, NOT Tc=0)")
     print(f"  Fixed wb/T=100 ceiling: Lambda_inf={ceiling_rows[-1]['Lambda_inf']:.6f}, |gamma_d|_min_inf={ceiling_rows[-1]['gamma_d_abs_min_inf']:.6f}")

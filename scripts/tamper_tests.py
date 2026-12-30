@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""34 adversarial tamper and negative-control tests for PC-2032."""
+"""35 adversarial tamper and negative-control tests for PC-2032."""
 
 from __future__ import annotations
 
@@ -192,16 +192,22 @@ def main() -> None:
         ("manifest_rejects_bitflip", _manifest_sha_tamper),
     ]
 
-    # 33-34: Round-1 review regression tests (fixed-wb/T ceiling + 3-pole direction honesty)
+    # 33-35: Round-1/2 review regression tests
     def _t1_false_tc0_claim():
         ce = t1["strong_coupling_counterexample_gd_m05"]
         assert ce["Tc"] <= 0.0 or ce["Tc"] >= 0.05
-    def _t2_3pole_mislabelled_upward():
+    def _t2_3pole_area_mislabelled_upward():
         rd = t2["finite_3pole_demos"]["area"]["redistribution"]
         assert rd["is_low_to_high_shift"] is True or rd["frac_down_area"] <= 0.5
+    def _t1_eta_opt_grid_artifact():
+        w100 = t1["br_curves"]["-1.00"]["omega_eta_opt_over_T"]
+        w085 = t1["br_curves"]["-0.85"]["omega_eta_opt_over_T"]
+        w070 = t1["br_curves"]["-0.70"]["omega_eta_opt_over_T"]
+        assert not (w100 < w085 < w070) or abs(w070 - w100) < 0.2
     tests += [
         ("t1_gd_m05_has_finite_Tc_not_zero", _t1_false_tc0_claim),
-        ("t2_3pole_area_records_downward_majority", _t2_3pole_mislabelled_upward),
+        ("t2_3pole_area_records_downward_majority", _t2_3pole_area_mislabelled_upward),
+        ("t1_eta_opt_refined_varies_with_gamma_d", _t1_eta_opt_grid_artifact),
     ]
 
     assert 26 <= len(tests) <= 36
